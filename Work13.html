@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+<h2>Sales Entry</h2>
+
+Customer
+<input type="text" id="customer"><br><br>
+
+Item
+<input type="text" id="item"><br><br>
+
+Qty
+<input type="number" id="qty"><br><br>
+
+Price
+<input type="number" id="price"><br><br>
+
+<button onclick="saveData()">Save</button>
+
+<script>
+
+function saveData(){
+
+fetch("https://script.google.com/macros/s/AKfycbzqnjaFsW56JAXbPJBJFG9omuQgEHEjBG2i_bMDuz9pbTJbh5YcK06ERMjuZIyMedSX8w/exec",{
+
+method:"POST",
+
+body:JSON.stringify({
+
+customer:document.getElementById("customer").value,
+item:document.getElementById("item").value,
+qty:document.getElementById("qty").value,
+price:document.getElementById("price").value
+
+})
+
+})
+
+.then(res=>res.text())
+.then(data=>alert(data))
+
+}
+
+</script>
+
+</body>
+</html>
